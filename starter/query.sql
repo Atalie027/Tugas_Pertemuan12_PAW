@@ -1,0 +1,3 @@
+-- Bagian 1 no 1: basis data krs_123140027
+-- psql -U web -h localhost -d krs_123140027 -f schema.sql
+-- psql -U web -h localhost -d krs_123140027 -f seed.sql
