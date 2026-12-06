@@ -10,3 +10,13 @@ INSERT INTO krs (mahasiswa_id, matkul_id, semester) VALUES
   (4, 2, 3),
   (4, 3, 3),
   (4, 4, 3);
+
+-- Bagian 1 no 3: KRS lengkap semester 3 dengan JOIN tiga tabel
+SELECT m.nama AS mahasiswa,
+       mk.nama AS mata_kuliah,
+       mk.sks
+FROM krs k
+JOIN mahasiswa m ON m.id = k.mahasiswa_id
+JOIN matkul mk ON mk.id = k.matkul_id
+WHERE k.semester = 3
+ORDER BY m.nama, mk.nama;
