@@ -20,3 +20,13 @@ JOIN mahasiswa m ON m.id = k.mahasiswa_id
 JOIN matkul mk ON mk.id = k.matkul_id
 WHERE k.semester = 3
 ORDER BY m.nama, mk.nama;
+
+-- Bagian 1 no 4: total SKS per mahasiswa, hanya yang di atas 8 (6 + B, B = 2)
+SELECT m.nama AS mahasiswa,
+       SUM(mk.sks) AS total_sks
+FROM krs k
+JOIN mahasiswa m ON m.id = k.mahasiswa_id
+JOIN matkul mk ON mk.id = k.matkul_id
+GROUP BY m.id, m.nama
+HAVING SUM(mk.sks) > 8
+ORDER BY total_sks DESC;
