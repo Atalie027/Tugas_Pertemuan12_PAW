@@ -1,4 +1,4 @@
-from sqlalchemy import String, Integer, CheckConstraint
+from sqlalchemy import String, Integer, Text, CheckConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .database import Base
@@ -9,5 +9,5 @@ class Matkul(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     kode: Mapped[str] = mapped_column(String(12), unique=True)
-    nama: Mapped[str]
+    nama: Mapped[str] = mapped_column(Text)
     sks: Mapped[int] = mapped_column(Integer)
